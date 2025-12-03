@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dim">
+<head>
+  <meta charset="UTF-8">
+  <title>Projects</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <section class="hero bg-base-200 py-12 text-center">
+    <div>
+      <h1 class="text-5xl font-bold mb-4">Projects</h1>
+      <p class="mb-6">
+        Learn about our innovative projects and explore by sector
+      </p>
+
+      <!-- Add Project btn-->
+      <% if(session.user){ %>
+        <a href="/solutions/addProject" class="btn btn-success mb-4">Add New Project</a>
+      <% } %>
+
+      <div class="flex justify-center gap-3 flex-wrap">
+        <% sectors.forEach(s => { %>
+          <a href="/solutions/projects?sector=<%= s.sector_name %>"
+            class="btn btn-outline btn-sm normal-case text-sm text-center whitespace-normal w-[260px] min-h-[3.2rem] h-auto py-1 px-2 leading-tight break-words flex items-center justify-center">
+            <span class="block text-center leading-snug"><%= s.sector_name %></span>
+          </a>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-6 py-10">
+    <% if (projects.length === 0) { %>
+      <p class="text-center text-lg text-error">No projects found for this sector.</p>
+    <% } else { %>
+      <div class="overflow-x-auto">
+        <table class="table w-full text-center shadow-xl">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Sector</th>
+              <th>Summary</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% projects.forEach(p => { %>
+              <tr>
+                <td class="align-middle font-medium"><%= p.title %></td>
+                <td class="text-center align-middle">
+                  <div class="flex justify-center">
+                    <a href="/solutions/projects?sector=<%= p.Sector.sector_name %>"
+                      class="btn btn-outline btn-sm normal-case text-sm text-center whitespace-normal w-[260px] min-h-[3.2rem] h-auto py-1 px-2 leading-tight break-words flex items-center justify-center">
+                      <span class="block text-center leading-snug"><%= p.Sector.sector_name %></span>
+                    </a>
+                  </div>
+                </td>
+
+                <td class="align-middle text-left"><%= p.summary_short %></td>
+                <td class="align-middle">
+                  <a href="/solutions/projects/<%= p.id %>" class="btn btn-secondary btn-sm">Details</a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </section>
+</body>
+</html>

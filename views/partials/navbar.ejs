@@ -1,0 +1,36 @@
+<nav class="navbar bg-base-100 shadow-md w-full z-50">
+  <div class="flex-1">
+    <a href="/" class="btn btn-ghost normal-case text-xl">Climate Solutions</a>
+  </div>
+  <div class="flex-none">
+    <ul class="menu menu-horizontal px-1">
+      <li><a href="/about">About</a></li>
+      <li tabindex="0">
+        <details>
+          <summary>Sector</summary>
+          <ul class="p-2 bg-base-100 z-10 w-72">
+            <% sectors.forEach(s => { %>
+              <li>
+                <a href="/solutions/projects?sector=<%= s?.sector_name ? s.sector_name.toLowerCase() : '' %>"
+                  class="<%= activeSector === s.sector_name ? 'bg-primary text-white font-semibold rounded-lg' : '' %>">
+                  <%= s.sector_name %>
+                </a>
+              </li>
+            <% }) %>
+            <!-- add link -->
+            <li class="border-t border-gray-500 mt-2 pt-2">
+              <a href="/solutions/projects">View All</a>
+            </li>
+          </ul>
+        </details>
+      </li>
+      
+      <!-- login/ logout -->
+      <% if(!session.user){ %>
+        <li><a href="/login">Log In</a></li>
+      <% } else { %>
+        <li><a href="/logout">Log Out (<%= session.user.userName %>)</a></li>
+      <% } %>
+    </ul>
+  </div>
+</nav>

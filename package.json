@@ -1,0 +1,29 @@
+{
+  "name": "assignment2",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "tw:build": "npx tailwindcss -i ./public/css/tailwind.css -o ./public/css/main.css"
+  },
+  "author": "soyun kim",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/typography": "^0.5.19",
+    "client-sessions": "^0.8.0",
+    "daisyui": "^5.4.5",
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "pg": "^8.16.3",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.16",
+    "tailwindcss": "^4.1.16"
+  },
+  "keywords": [],
+  "description": ""
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dim">
+<head>
+  <meta charset="UTF-8">
+  <title>Climate Solutions</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <section class="hero bg-base-200 py-12 text-center">
+    <div class="hero-content flex flex-col items-center">
+      <h1 class="text-5xl font-bold mb-4">Welcome</h1>
+      <p class="mb-6">Explore projects that drive sustainability and change</p>
+      <a href="/solutions/projects" class="btn btn-primary">View Projects</a>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-6 py-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <% featured.forEach(p => { %>
+      <div class="card bg-base-100 shadow-xl">
+        <figure>
+          <img src="<%= p.feature_img_url %>" alt="<%= p.title %>" class="w-full h-52 object-cover" />
+        </figure>
+        <div class="card-body">
+          <h2 class="card-title"><%= p.title %></h2>
+          <p><%= p.summary_short %></p>
+          <a href="/solutions/projects/<%= p.id %>" class="btn btn-secondary mt-4">More Info</a>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </section>
+</body>
+</html>

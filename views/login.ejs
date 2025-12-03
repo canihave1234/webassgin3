@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dim">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link href="/css/main.css" rel="stylesheet">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <section class="hero min-h-screen bg-base-200">
+    <div class="hero-content flex-col">
+      <div class="text-center mb-8">
+        <h1 class="text-5xl font-bold">Login</h1>
+        <p class="py-4">Please enter your credentials</p>
+      </div>
+      
+      <div class="card bg-base-100 w-full max-w-sm shadow-2xl">
+        <form method="POST" action="/login" class="card-body">
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">User Name</span>
+            </label>
+            <input type="text" name="userName" placeholder="User Name" class="input input-bordered" 
+                   value="<%= userName %>" required />
+          </div>
+          
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">Password</span>
+            </label>
+            <input type="password" name="password" placeholder="Password" class="input input-bordered" required />
+          </div>
+          
+          <div class="form-control mt-6 flex justify-center">
+            <button type="submit" class="btn btn-primary">Login</button>
+          </div>
+        </form>
+      </div>
+
+      <% if (errorMessage) { %>
+        <div role="alert" class="alert alert-error mt-6 max-w-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span><%= errorMessage %></span>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</body>
+</html>
